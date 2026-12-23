@@ -3549,10 +3549,14 @@ class LimitClauseSegment(ansi.LimitClauseSegment):
             ),
             Sequence(
                 "BY",
-                OneOf(
-                    Ref("BracketedColumnReferenceListGrammar"),
-                    # Unbracketed ``LIMIT n BY a, b`` accepts a list of columns.
-                    Delimited(Ref("ColumnReferenceSegment")),
+                OptionallyBracketed(
+                    Delimited(
+                        OneOf(
+                            Ref("ColumnReferenceSegment"),
+                            Ref("NumericLiteralSegment"),
+                            Ref("ExpressionSegment"),
+                        )
+                    )
                 ),
                 optional=True,
             ),
